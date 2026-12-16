@@ -1,0 +1,14 @@
+# The bot runs on Render. This workflow must NOT start it
+# (two copies on one token conflict). It only checks the code.
+name: check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile bot.py start.py
